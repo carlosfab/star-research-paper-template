@@ -1,0 +1,188 @@
+%==============================================================================
+%  STAR Research Institute -- Post-Baccalaureate Research Paper
+%
+%  Main document. The text below is sample content that demonstrates the layout
+%  (abstract, sections, citation, equation, figure, table); replace it with the
+%  manuscript. Lines intended for editing are marked with "% <-- EDIT".
+%
+%  Build:  tectonic -X compile main.tex      (generates main.pdf)
+%  Documentation: see README.md
+%
+%  The bibliography uses biblatex with the BibTeX backend (configured below) so
+%  the document compiles without biber. Do not change the backend to biber.
+%==============================================================================
+
+% Keep the build lightweight: use the bibtex backend (no biber required).
+\PassOptionsToPackage{backend=bibtex}{biblatex}
+
+\documentclass[
+  journal=largetwo, % STAR Research Institute two-column layout -- keep as is
+  year=2026,        % <-- EDIT: year of your paper
+  volume=1,         % <-- EDIT: volume (you can leave this as 1)
+  copyright=false,  % no publisher copyright notice on the first page
+  dates=false,      % no "Received / Revised / Accepted" line
+]{cup-journal}
+
+%------------------------------ Useful packages -------------------------------
+\usepackage{amsmath}            % mathematics
+\usepackage[nopatch]{microtype} % nicer-looking typography
+\usepackage{booktabs}           % clean tables (\toprule, \midrule, \bottomrule)
+\usepackage{graphicx}           % images
+\graphicspath{{figures/}}       % keep all your images inside the figures/ folder
+
+%=============================== PAPER METADATA ===============================
+% Everything from here to \begin{document} describes your paper.
+
+\title{Write Your Paper Title Here} % <-- EDIT
+
+% --- Author 1: the student ---
+\author{Student Full Name}                                          % <-- EDIT
+\affiliation{Post-Baccalaureate Fellow, STAR Research Institute, Cary, NC, United States}
+\email[Student Full Name]{student.name@example.com}                 % <-- EDIT
+
+% --- Author 2: the faculty advisor ---
+\author{Advisor Full Name}                                          % <-- EDIT
+\affiliation{Faculty Advisor, STAR Research Institute, Cary, NC, United States}
+\email[Advisor Full Name]{advisor.name@example.com}                 % <-- EDIT
+
+% Your bibliography lives in the file references.bib (same folder).
+\addbibresource{references.bib}
+
+% 3 to 6 keywords that describe your work.
+\keywords{research methods, machine learning, reproducibility, data science} % <-- EDIT
+%==============================================================================
+
+\begin{document}
+
+% ====================== SAMPLE CONTENT STARTS HERE ===========================
+% Everything below is example text to show how the template looks.
+% Replace it with your own paper.
+
+\begin{abstract}
+% A short summary of the whole paper (about 150 words): the problem you studied,
+% what you did, and your main result. It is easier to write this last.
+Data-driven methods have become central to research across many fields, yet
+newcomers often find that the hardest part of a project is not choosing a
+technique but organizing the work into a clear, reproducible report. This paper
+presents an illustrative study that demonstrates such a structure from beginning
+to end. We frame a concrete research question, describe a dataset and the steps
+used to prepare it, and apply a supervised learning model to a representative
+task. The approach draws on established methods in modern machine learning and is
+evaluated against a simple baseline using standard metrics. The example results
+show a consistent improvement in predictive accuracy, which we interpret with
+attention to the study's limitations. Throughout, the document illustrates how
+equations, figures, tables, and citations appear in this template, giving student
+authors a realistic starting point to adapt to their own work.
+\end{abstract}
+
+%------------------------------------------------------------------------------
+\section{Introduction}
+% What is the problem, why does it matter, and what does your paper do?
+% Citation commands you will use most (see README.md, section "Como citar"):
+%   \autocite{key} -> (Author Year)   \textcite{key} -> Author (Year)
+Data-driven methods are now a standard part of research and practice across many
+disciplines, from the natural sciences to industry analytics. Modern machine
+learning, in particular, has produced techniques that achieve strong performance
+on tasks once considered difficult~\autocite{vaswani2017,he2016}. For someone
+beginning a research project, however, the challenge is rarely a shortage of
+methods: it is deciding which question to ask, how to obtain and prepare data,
+and how to report the work so that others can follow and reproduce it.
+
+This paper presents an illustrative project that walks through that process from
+start to finish. We do not aim to make a new scientific claim; instead, we use a
+small, representative example to show how a Post-Baccalaureate research paper is
+organized in this template. Practical, hands-on treatments of the underlying
+tools are widely available~\autocite{geron2022}, and mature open-source libraries
+make experimentation straightforward~\autocite{scikitlearn}. The remainder of the
+paper reviews relevant background, describes the methods, reports illustrative
+results, and closes with a discussion and conclusion.
+
+%------------------------------------------------------------------------------
+\section{Background}
+% Summarize the prior work your paper builds on.
+A research paper builds on what came before it. In this section you would
+position your work relative to the existing literature: what has been done, what
+remains open, and where your contribution fits. As an example, \textcite{he2016}
+showed that very deep neural networks could be trained reliably by adding
+residual connections, a result that reshaped how later architectures were
+designed. Summarizing such work concisely -- and citing it -- helps the reader
+understand why your study is needed.
+
+%------------------------------------------------------------------------------
+\section{Methods}
+% Describe your data, your approach, and enough detail for someone to reproduce it.
+We frame the task as a supervised learning problem. Let $\mathbf{x}$ be the input
+features and $y$ the target value; a model produces a prediction $\hat{y}$ as in
+Equation~\ref{eq:example}, where $\sigma$ is a nonlinear activation function,
+$\mathbf{w}$ is a vector of learned weights, and $b$ is a bias term.
+
+\begin{equation}\label{eq:example}
+  \hat{y} = \sigma\!\left(\mathbf{w}^\top \mathbf{x} + b\right)
+\end{equation}
+
+We train the model on a labeled dataset, hold out part of the data for
+evaluation, and compare it against a simple baseline. Figure~\ref{fig:example}
+shows a placeholder image; in your own paper this is where a diagram of your
+pipeline or a plot of your data would go.
+
+\begin{figure}[hbt!]
+  \centering
+  \includegraphics[width=0.9\linewidth]{example-image-16x10.pdf} % <-- EDIT: your image
+  \caption{Replace this caption with a description of your figure.}
+  \label{fig:example}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\section{Results}
+% Present your findings. Refer to your table with Table~\ref{tab:example}.
+Table~\ref{tab:example} summarizes the evaluation. In this example, the proposed
+approach improves on the baseline across both metrics, raising accuracy from
+0.81 to 0.92 and the F1 score from 0.79 to 0.90. These numbers are illustrative
+and exist only to show how results are presented -- replace them with your own.
+
+\begin{table}[hbt!]
+  \centering
+  \caption{Replace this caption with a description of your table.}
+  \label{tab:example}
+  \begin{tabular}{lcc}
+    \toprule
+    Model         & Accuracy & F1   \\
+    \midrule
+    Baseline      & 0.81     & 0.79 \\
+    Our approach  & 0.92     & 0.90 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%------------------------------------------------------------------------------
+\section{Discussion}
+The results above should be read with care. Illustrative gains on a single
+dataset do not guarantee that an approach will generalize, and a complete study
+would discuss the size and quality of the data, sources of bias, and threats to
+validity. This is the place to interpret your findings honestly: what they
+support, what they do not, and how they compare with prior work.
+
+%------------------------------------------------------------------------------
+\section{Conclusion}
+We presented a compact, end-to-end example of how a research project is reported
+in this template, covering the abstract, the main sections, an equation, a
+figure, a table, and citations. To turn it into your own paper, replace the
+sample text with your work and update \texttt{references.bib} with your sources.
+
+% Optional: thank the people or institutions that helped you.
+% Delete this paragraph if you do not need it.
+\paragraph{Acknowledgments}
+The author thanks the faculty and staff of the STAR Research Institute for their
+guidance and support.
+
+%------------------------------------------------------------------------------
+% The reference list is generated automatically from references.bib.
+% Only the works you actually cite in the text will appear here.
+\printbibliography
+
+% Optional appendix. Remove the % signs below to use it.
+% \appendix
+% \section{Supplementary Material}
+% Extra details, long tables, or derivations go here.
+
+\end{document}

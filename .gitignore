@@ -1,0 +1,20 @@
+# PDF gerado (cada aluno compila o seu)
+main.pdf
+# Obs.: template-preview.pdf é versionado de propósito (amostra do resultado).
+
+# Arquivos temporários do LaTeX / Tectonic
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
